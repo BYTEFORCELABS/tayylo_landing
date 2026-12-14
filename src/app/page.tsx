@@ -1,6 +1,6 @@
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { links, site } from "@/config/site";
+import { links, site, socials } from "@/config/site";
 import { getFaqs } from "@/content/faq";
 import { Download } from "@/sections/download";
 import { Faq } from "@/sections/faq";
@@ -23,6 +23,8 @@ export default function Home() {
       name: site.name,
       url: site.url,
       logo: `${site.url}/brand/icon_olive.png`,
+      sameAs: socials.map(s => s.href),
+      ...(links.contactEmail ? { email: links.contactEmail } : {}),
     },
     {
       "@context": "https://schema.org",

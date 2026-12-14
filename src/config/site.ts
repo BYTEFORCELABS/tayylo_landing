@@ -10,9 +10,9 @@
 //   NEXT_PUBLIC_APP_STORE_URL    Apple App Store listing
 //   NEXT_PUBLIC_PLAY_STORE_URL   Google Play listing
 //   NEXT_PUBLIC_WEB_APP_URL      The Tayylo web app (sign up / sign in)
-//   NEXT_PUBLIC_CONTACT_EMAIL    Public contact address
+//   NEXT_PUBLIC_CONTACT_EMAIL    Public contact address (defaults to heytayylo@gmail.com)
 //   NEXT_PUBLIC_WHATSAPP_NUMBER  WhatsApp number in international format, digits only
-//   NEXT_PUBLIC_INSTAGRAM_URL … NEXT_PUBLIC_LINKEDIN_URL   Social profiles (see `socials`)
+//   NEXT_PUBLIC_INSTAGRAM_URL, NEXT_PUBLIC_X_URL   Social profiles (see `socials`)
 // ------------------------------------------------------------------
 
 const clean = (v: string | undefined) => (v && v.trim() ? v.trim().replace(/\/$/, "") : null);
@@ -39,20 +39,17 @@ export const links = {
   playStore: clean(process.env.NEXT_PUBLIC_PLAY_STORE_URL),
   // Defaults to app.tayylo.com; set NEXT_PUBLIC_WEB_APP_URL if the web app lives elsewhere.
   webApp: clean(process.env.NEXT_PUBLIC_WEB_APP_URL) ?? "https://app.tayylo.com",
-  contactEmail: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  contactEmail: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "heytayylo@gmail.com",
   whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER)?.replace(/[^\d]/g, "") || null,
 } as const;
 
-/**
- * Social profiles. Each one can be overridden with an environment variable;
- * the defaults assume the @tayylo handle, so confirm they are live before launch.
- */
+/** The handle Tayylo uses on every social network. */
+export const socialHandle = "tayylo_stitch";
+
+/** Social profiles. Each URL can be overridden with an environment variable. */
 export const socials = [
-  { name: "Instagram", icon: "instagram", href: clean(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ?? "https://www.instagram.com/tayylo" },
-  { name: "TikTok", icon: "tiktok", href: clean(process.env.NEXT_PUBLIC_TIKTOK_URL) ?? "https://www.tiktok.com/@tayylo" },
-  { name: "X", icon: "x", href: clean(process.env.NEXT_PUBLIC_X_URL) ?? "https://x.com/tayylo" },
-  { name: "Facebook", icon: "facebook", href: clean(process.env.NEXT_PUBLIC_FACEBOOK_URL) ?? "https://www.facebook.com/tayylo" },
-  { name: "LinkedIn", icon: "linkedin", href: clean(process.env.NEXT_PUBLIC_LINKEDIN_URL) ?? "https://www.linkedin.com/company/tayylo" },
+  { name: "Instagram", icon: "instagram", href: clean(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ?? `https://www.instagram.com/${socialHandle}` },
+  { name: "X", icon: "x", href: clean(process.env.NEXT_PUBLIC_X_URL) ?? `https://x.com/${socialHandle}` },
 ] as const;
 
 export type SocialIcon = (typeof socials)[number]["icon"];

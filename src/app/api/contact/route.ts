@@ -5,13 +5,14 @@
 // API, so no extra package is needed. Set these on the server:
 //
 //   RESEND_API_KEY        API key from Resend
-//   CONTACT_TO_EMAIL      Inbox that receives messages (falls back to NEXT_PUBLIC_CONTACT_EMAIL)
+//   CONTACT_TO_EMAIL      Inbox that receives messages (falls back to the public contact email)
 //   CONTACT_FROM_EMAIL    Verified sender, e.g. "Tayylo <hello@yourdomain.com>"
 //
 // Without them the endpoint answers 503 and the form offers the visitor
 // a pre-filled email instead, so nothing is ever silently dropped.
 // ------------------------------------------------------------------
 
+import { links } from "@/config/site";
 import { CONTACT_TOPICS } from "@/content/contact";
 
 const MAX = { name: 120, email: 200, studio: 160, message: 5000 };
@@ -49,7 +50,7 @@ export async function POST(request: Request) {
   if (Object.keys(errors).length) return Response.json({ errors }, { status: 422 });
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+  const to = process.env.CONTACT_TO_EMAIL || links.contactEmail;
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !to || !from) {
     return Response.json({ error: "not_configured" }, { status: 503 });

@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { LineReveal, Reveal } from "@/components/ui/reveal";
-import { links, socials } from "@/config/site";
+import { links, socialHandle, socials } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -85,10 +85,11 @@ export default function ContactPage() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Tayylo on ${s.name}`}
-                      className="flex size-12 items-center justify-center rounded-full bg-surface-raised text-ink ring-1 ring-border transition-[transform,background-color,color] duration-300 ease-[var(--ease-out)] hover:-translate-y-1 hover:bg-olive hover:text-text-inverse"
+                      aria-label={`Tayylo on ${s.name}, @${socialHandle}`}
+                      className="flex h-12 items-center gap-2.5 rounded-full bg-surface-raised pl-3.5 pr-5 text-[14.5px] font-semibold text-ink ring-1 ring-border transition-[transform,background-color,color] duration-300 ease-[var(--ease-out)] hover:-translate-y-1 hover:bg-olive hover:text-text-inverse"
                     >
                       <SocialIcon name={s.icon} size={19} />
+                      <span aria-hidden>@{socialHandle}</span>
                     </a>
                   </li>
                 ))}

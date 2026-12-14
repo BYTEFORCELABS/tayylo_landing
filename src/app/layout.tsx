@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat, Patrick_Hand, Urbanist } from "next/font/google";
 import { TayyloMeasuringTapeCursor } from "@/components/brand/measuring-tape-cursor";
 import { MotionProvider } from "@/components/layout/motion-provider";
-import { site } from "@/config/site";
+import { site, socialHandle } from "@/config/site";
 import "./globals.css";
 
 // Montserrat carries the marketing site: bold, confident display type and clean body copy.
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     description: site.description,
     locale: "en",
   },
-  twitter: { card: "summary_large_image", title, description: site.description },
+  twitter: { card: "summary_large_image", site: `@${socialHandle}`, creator: `@${socialHandle}`, title, description: site.description },
   robots: { index: true, follow: true },
   category: "business",
 };
